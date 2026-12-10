@@ -29,5 +29,11 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        Button managerLoginButton = findViewById(R.id.ManagerLoginButton);
+        managerLoginButton.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ManagerLoginPage.class);
+            startActivity(intent);
+        });
+
     }
 }
