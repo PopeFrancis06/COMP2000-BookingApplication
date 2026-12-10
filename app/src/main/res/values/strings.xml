@@ -4,4 +4,11 @@
     <string name="emplyoee">Emplyoee</string>
     <string name="manager">Manager</string>
     <string name="employee_login_page">Employee Login Page</string>
+    <string name="manager_login_page">Manager Login Page</string>
+    <string name="please_enter_your_email">Please enter your email</string>
+    <string name="please_enter_your_email_">Please enter your email:</string>
+    <string name="email">email</string>
+    <string name="email_">email:</string>
+    <string name="password">password:</string>
+    <string name="login">Login</string>
 </resources>
