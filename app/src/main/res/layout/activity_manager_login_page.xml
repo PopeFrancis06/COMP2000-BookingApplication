@@ -56,6 +56,7 @@
         android:backgroundTint="#66D6D9"
         android:text="@string/login"
         android:textSize="25sp"
+        android:id="@+id/ManagerLoginButtonToHomepage"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
