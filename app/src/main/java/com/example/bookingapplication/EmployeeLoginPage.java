@@ -1,6 +1,8 @@
 package com.example.bookingapplication;
 
 import android.os.Bundle;
+import android.content.Intent;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +21,12 @@ public class EmployeeLoginPage extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        Button employeeLoginButtonToHomepage = findViewById(R.id.EmployeeLoginButtonToHomepage);
+        employeeLoginButtonToHomepage.setOnClickListener(v -> {
+            Intent intent = new Intent(EmployeeLoginPage.this, EmployeeHomepage.class);
+            startActivity(intent);
         });
     }
 }
