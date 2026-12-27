@@ -70,4 +70,6 @@
     <string name="manager_details">Manager Details</string>
     <string name="welcome_to_manager_home_screen">Welcome to Manager Home Screen</string>
     <string name="pending_bookings_management">Pending Bookings Management</string>
+    <string name="meetings">Meetings</string>
+    <string name="seminar">Seminar</string>
 </resources>
