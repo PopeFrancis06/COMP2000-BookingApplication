@@ -57,4 +57,17 @@
     <string name="lastname">lastname:</string>
     <string name="username">username:</string>
     <string name="manager_homepage">Manager Homepage</string>
+    <string name="pending">Pending</string>
+    <string name="details">Details</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_pending">Pending Bookings</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_details">Details</string>
+    <string name="nav_logout">Logout</string>
+    <string name="employee_my_bookings_section">Employee My Bookings Section</string>
+    <string name="employee_details_profile">Employee Details Profile</string>
+    <string name="welcome_to_employee_home_screen">Welcome to Employee Home Screen</string>
+    <string name="manager_details">Manager Details</string>
+    <string name="welcome_to_manager_home_screen">Welcome to Manager Home Screen</string>
+    <string name="pending_bookings_management">Pending Bookings Management</string>
 </resources>
