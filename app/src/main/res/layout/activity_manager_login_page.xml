@@ -17,23 +17,38 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.162" />
+        app:layout_constraintVertical_bias="0.166" />
 
     <EditText
+        android:id="@+id/ManagerUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="25sp"
-        android:inputType="textEmailAddress"
-        android:id="@+id/ManagerEmail"
+        android:autofillHints="username"
+        android:hint="@string/username"
+        android:inputType="textPersonName"
         android:textAlignment="center"
-        android:autofillHints="emailAddress"
-        android:hint="@string/email_"
+        android:textSize="25sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.335" />
+        app:layout_constraintVertical_bias="0.344" />
+
+    <EditText
+        android:id="@+id/ManagerEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:autofillHints="emailAddress"
+        android:hint="@string/email_"
+        android:inputType="textEmailAddress"
+        android:textAlignment="center"
+        android:textSize="25sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.449" />
 
     <EditText
         android:id="@+id/ManagerPassword"
@@ -51,12 +66,12 @@
         app:layout_constraintVertical_bias="0.57" />
 
     <Button
+        android:id="@+id/ManagerLoginButtonToHomepage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="#66D6D9"
         android:text="@string/login"
         android:textSize="25sp"
-        android:id="@+id/ManagerLoginButtonToHomepage"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"

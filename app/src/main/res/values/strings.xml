@@ -55,4 +55,5 @@
     </string>
     <string name="employee_homepage">Employee Homepage</string>
     <string name="lastname">lastname:</string>
+    <string name="username">username:</string>
 </resources>

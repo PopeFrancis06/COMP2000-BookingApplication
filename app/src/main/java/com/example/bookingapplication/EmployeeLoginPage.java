@@ -17,8 +17,8 @@ import com.example.bookingapplication.network.ApiService;
 
 public class EmployeeLoginPage extends AppCompatActivity {
 
-    // Replace with your assigned student_id (e.g., student_123)
-    private static final String STUDENT_ID = "student_123";
+
+    private static final String STUDENT_ID = "booking_system_login";
 
     private ApiService apiService;
 
@@ -38,26 +38,26 @@ public class EmployeeLoginPage extends AppCompatActivity {
         apiService = new ApiService(this);
 
         // Find UI controls
-        EditText employeeLastname = findViewById(R.id.EmployeeLastname);
+        EditText employeeUsername = findViewById(R.id.EmployeeUsername);
         EditText employeeEmail = findViewById(R.id.EmployeeEmail);
         EditText employeePassword = findViewById(R.id.EmployeePassword);
         Button loginButton = findViewById(R.id.EmployeeLoginButtonToHomepage);
 
         loginButton.setOnClickListener(v -> {
-            String lastnameInput = employeeLastname.getText().toString().trim();
+            String usernameInput = employeeUsername.getText().toString().trim();
             String emailInput = employeeEmail.getText().toString().trim();
             String passwordInput = employeePassword.getText().toString().trim();
 
             // Validate that fields are not empty
-            if (lastnameInput.isEmpty() || emailInput.isEmpty() || passwordInput.isEmpty()) {
-                Toast.makeText(EmployeeLoginPage.this, "Please enter your lastname, email, and password", Toast.LENGTH_SHORT).show();
+            if (usernameInput.isEmpty() || emailInput.isEmpty() || passwordInput.isEmpty()) {
+                Toast.makeText(EmployeeLoginPage.this, "Please enter your username, email, and password", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             loginButton.setEnabled(false);
 
-            // Call Read Specific User endpoint: /read_user/{student_id}/{user_id}
-            apiService.readUser(STUDENT_ID, lastnameInput, new ApiService.ApiCallback<User>() {
+            // Call Read Specific User endpoint: /read_user/STUDENT_ID/{username}
+            apiService.readUser(STUDENT_ID, usernameInput, new ApiService.ApiCallback<User>() {
                 @Override
                 public void onSuccess(User user) {
                     loginButton.setEnabled(true);
@@ -70,13 +70,16 @@ public class EmployeeLoginPage extends AppCompatActivity {
                     // Compare API user record with input values
                     boolean isEmailValid = emailInput.equalsIgnoreCase(user.getEmail());
                     boolean isPasswordValid = passwordInput.equals(user.getPassword());
+                    boolean isUserTypeValid = user.getUsertype() != null && user.getUsertype().equalsIgnoreCase("employee");
 
-                    if (isEmailValid && isPasswordValid) {
-                        Toast.makeText(EmployeeLoginPage.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+                    if (isEmailValid && isPasswordValid && isUserTypeValid) {
+                        Toast.makeText(EmployeeLoginPage.this, "Employee Login Successful!", Toast.LENGTH_SHORT).show();
 
                         // Navigate to EmployeeHomepage
                         Intent intent = new Intent(EmployeeLoginPage.this, EmployeeHomepage.class);
                         startActivity(intent);
+                    } else if (!isUserTypeValid) {
+                        Toast.makeText(EmployeeLoginPage.this, "Access denied: Account is not an employee account", Toast.LENGTH_LONG).show();
                     } else {
                         Toast.makeText(EmployeeLoginPage.this, "Invalid email or password", Toast.LENGTH_LONG).show();
                     }

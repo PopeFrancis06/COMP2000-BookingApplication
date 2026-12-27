@@ -50,11 +50,11 @@
         app:layout_constraintVertical_bias="0.57" />
 
     <EditText
-        android:id="@+id/EmployeeLastname"
+        android:id="@+id/EmployeeUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:autofillHints="password"
-        android:hint="@string/lastname"
+        android:autofillHints="username"
+        android:hint="@string/username"
         android:inputType="textPersonName"
         android:textAlignment="center"
         android:textSize="25sp"

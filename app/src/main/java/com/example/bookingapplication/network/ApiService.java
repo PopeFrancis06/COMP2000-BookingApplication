@@ -31,26 +31,9 @@ public class ApiService {
         requestQueue = Volley.newRequestQueue(context.getApplicationContext());
     }
 
-    // 1. Create Student Database (POST /create_student/{student_id})
-    public void createStudentDatabase(String studentId, ApiCallback<String> callback) {
-        String url = BASE_URL + "/create_student/" + studentId;
 
-        StringRequest request = new StringRequest(Request.Method.POST, url,
-                response -> {
-                    try {
-                        JSONObject json = new JSONObject(response);
-                        callback.onSuccess(json.optString("message", "Database created successfully"));
-                    } catch (JSONException e) {
-                        callback.onSuccess(response);
-                    }
-                },
-                error -> callback.onError(getErrorMessage(error))
-        );
 
-        requestQueue.add(request);
-    }
-
-    // 2. Create User Entry (POST /create_user/{student_id})
+    // Create User Entry (POST /create_user/STUDENT_ID)
     public void createUser(String studentId, User user, ApiCallback<String> callback) {
         String url = BASE_URL + "/create_user/" + studentId;
 
@@ -68,7 +51,7 @@ public class ApiService {
         }
     }
 
-    // 3. Read All Users (GET /read_all_users/{student_id})
+    // Read All Users (GET /read_all_users/STUDENT_ID)
     public void readAllUsers(String studentId, ApiCallback<List<User>> callback) {
         String url = BASE_URL + "/read_all_users/" + studentId;
 
@@ -92,7 +75,7 @@ public class ApiService {
         requestQueue.add(request);
     }
 
-    // 4. Read Specific User (GET /read_user/{student_id}/{user_id})
+    // Read Specific User (GET /read_user/STUDENT_ID/{username})
     public void readUser(String studentId, String userId, ApiCallback<User> callback) {
         String url = BASE_URL + "/read_user/" + studentId + "/" + userId;
 
@@ -111,7 +94,7 @@ public class ApiService {
         requestQueue.add(request);
     }
 
-    // 5. Update User (PUT /update_user/{student_id}/{user_id})
+    // 5. Update User (PUT /update_user/STUDENT_ID/{username})
     public void updateUser(String studentId, String userId, User user, ApiCallback<String> callback) {
         String url = BASE_URL + "/update_user/" + studentId + "/" + userId;
 
@@ -129,7 +112,7 @@ public class ApiService {
         }
     }
 
-    // 6. Delete User (DELETE /delete_user/{student_id}/{user_id})
+    // 6. Delete User (DELETE /delete_user/STUDENT_ID/{username})
     public void deleteUser(String studentId, String userId, ApiCallback<String> callback) {
         String url = BASE_URL + "/delete_user/" + studentId + "/" + userId;
 
@@ -141,6 +124,7 @@ public class ApiService {
         requestQueue.add(request);
     }
 
+    // Error message handling
     private String getErrorMessage(VolleyError error) {
         if (error.networkResponse != null && error.networkResponse.data != null) {
             try {
