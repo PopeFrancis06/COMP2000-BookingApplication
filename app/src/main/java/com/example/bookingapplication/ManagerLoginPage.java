@@ -76,7 +76,7 @@ public class ManagerLoginPage extends AppCompatActivity {
                         Toast.makeText(ManagerLoginPage.this, "Manager Login Successful!", Toast.LENGTH_SHORT).show();
 
                         // Navigate to EmployeeHomepage (or ManagerHomepage if available)
-                        Intent intent = new Intent(ManagerLoginPage.this, EmployeeHomepage.class);
+                        Intent intent = new Intent(ManagerLoginPage.this, ManagerHomepage.class);
                         startActivity(intent);
                     } else if (!isUserTypeValid) {
                         Toast.makeText(ManagerLoginPage.this, "Access denied: Account is not a manager account", Toast.LENGTH_LONG).show();
