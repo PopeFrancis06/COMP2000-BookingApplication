@@ -72,4 +72,8 @@
     <string name="pending_bookings_management">Pending Bookings Management</string>
     <string name="meetings">Meetings</string>
     <string name="seminar">Seminar</string>
+    <string name="employee_seminar_booking">Employee Seminar Booking</string>
+    <string name="employee_meeting_booking">Employee Meeting Booking</string>
+    <string name="manager_meeting_booking">Manager Meeting Booking</string>
+    <string name="manager_seminar_booking">Manager Seminar Booking</string>
 </resources>
