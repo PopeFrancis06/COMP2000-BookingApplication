@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.bookingapplication.models.User;
 import com.example.bookingapplication.network.ApiService;
+import com.example.bookingapplication.utils.UserSession;
 
 public class EmployeeLoginPage extends AppCompatActivity {
 
@@ -74,6 +75,9 @@ public class EmployeeLoginPage extends AppCompatActivity {
 
                     if (isEmailValid && isPasswordValid && isUserTypeValid) {
                         Toast.makeText(EmployeeLoginPage.this, "Employee Login Successful!", Toast.LENGTH_SHORT).show();
+
+                        // Save session
+                        new UserSession(EmployeeLoginPage.this).saveUserSession(usernameInput, "employee");
 
                         // Navigate to EmployeeHomepage
                         Intent intent = new Intent(EmployeeLoginPage.this, EmployeeHomepage.class);
