@@ -12,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.bookingapplication.db.DatabaseHelper;
 import com.example.bookingapplication.models.User;
 import com.example.bookingapplication.network.ApiService;
 import com.example.bookingapplication.utils.UserSession;
@@ -76,7 +77,8 @@ public class EmployeeLoginPage extends AppCompatActivity {
                     if (isEmailValid && isPasswordValid && isUserTypeValid) {
                         Toast.makeText(EmployeeLoginPage.this, "Employee Login Successful!", Toast.LENGTH_SHORT).show();
 
-                        // Save session
+                        // Save user profile & session locally
+                        new DatabaseHelper(EmployeeLoginPage.this).insertOrUpdateUser(user);
                         new UserSession(EmployeeLoginPage.this).saveUserSession(usernameInput, "employee");
 
                         // Navigate to EmployeeHomepage
